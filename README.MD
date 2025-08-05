@@ -1,8 +1,34 @@
-## Quantitative serum proteomic analysis for biomarker discovery in post-COVID-19 postural orthostatic tachycardia syndrome (PC-POTS) patients
+## Installation and initial processing
+
+### Research article and associated proteomic data from: *Quantitative serum proteomic analysis for biomarker discovery in post-COVID-19 postural orthostatic tachycardia syndrome (PC-POTS) patients*
 https://pubmed.ncbi.nlm.nih.gov/40022872/
 
-Loading Mass Spectroscopy data
+Download raw-file from: https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/05/PXD052725/020224_biomarker_POT_TK_Judy_Chung_F01.raw
+
+Process with MSConvert from ProteoWizard: https://proteowizard.sourceforge.io/
+
+Convert the raw file to standard mzML file
+
+*MzFile graphics from SeeMS*:
+
+![Clickme](./HeatMap_Intensity_of_mass_charge.PNG)
+
+
+
+Retrieve and unzip fasta database of known proteins: https://ftp.uniprot.org/pub/databases/uniprot/knowledgebase/complete/uniprot_sprot.fasta.gz
+
+### Python dependencies
+
+Install necessary python dependencies for processing of MzML file
+
+> pip install requirements.txt
+
+### Example output
+
+
 -----------------------------------
+#### Loading Mass Spectroscopy data
+
 Loading mzML file: 020224_biomarker_POT_TK_Judy_Chung_F01.mzML...
 
 Loaded 47272 spectra.
@@ -19,8 +45,10 @@ Peptides: 17214309
 
 Processed peptides: 17214309
 
-Peptide identification engine: SIMPLESEARCHENGINE
+
 -----------------------------------
+#### Peptide identification engine: SIMPLESEARCHENGINE
+
 Enzyme: Trypsin
 
 Building trie ... done (0s)
@@ -43,8 +71,9 @@ Peptide hits passing enzyme filter: 55489
 
 rejected by enzyme filter: 1613
 
-Peptide statistics
+
 -----------------------------------
+#### Peptide statistics
 
   unmatched                : 0 (0 %)
   target/decoy:
@@ -57,8 +86,9 @@ Peptide statistics
     unique match (to 1 protein)     : 30009
     non-unique match (to >1 protein): 6693
 
-Protein statistics
+
 -----------------------------------
+#### Protein statistics
 
   total proteins searched: 573661
 
@@ -70,8 +100,10 @@ Protein statistics
 
   orphaned proteins      : 0 (all removed)
 
-Peptide identifications (PSMs)
+
 -----------------------------------
+#### Peptide identifications (PSMs)
+
 Found 36702 peptide identifications (PSMs).
 
 Found 0 peptide identifications after 1% FDR filtering.
